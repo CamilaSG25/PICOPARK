@@ -92,6 +92,12 @@
             gap: 22px;
             margin-top: 28px;
         }
+        .project-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 28px;
+        }
         .project-card {
             padding: 28px;
             border-radius: 22px;
@@ -199,16 +205,68 @@
         .progress-list li:last-child { border-bottom: none; }
         .check { color: #38bdf8; font-weight: bold; }
         .pending { color: #a855f7; font-weight: bold; }
+        .mr-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 22px;
+        }
+        .mr-card {
+            overflow: hidden;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+        .mr-card img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            display: block;
+            background: rgba(0,0,0,0.25);
+        }
+        .mr-card-content { padding: 22px 24px; }
+        .mr-card h4 { color: #f8fafc; margin-bottom: 8px; font-size: 1.1rem; }
+        .mr-card p { color: #aebbd0; line-height: 1.68; font-size: 0.95rem; }
+        .gestures-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 28px;
+            align-items: center;
+            margin-top: 22px;
+        }
+        .gestures-img-box {
+            overflow: hidden;
+            border-radius: 22px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.96);
+        }
+        .gestures-img-box img {
+            width: 100%;
+            display: block;
+        }
+        .gesture-item {
+            padding: 14px 18px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .gesture-item + .gesture-item { margin-top: 12px; }
+        .gesture-item strong { color: #7dd3fc; display: block; margin-bottom: 4px; }
+        .gesture-item span { color: #aebbd0; font-size: 0.94rem; line-height: 1.55; display: block; }
         @media (max-width: 900px) {
             .project-hero-grid { grid-template-columns: 1fr; }
-            .video-grid { grid-template-columns: 1fr; }
+            .video-grid,
+            .project-grid-3 { grid-template-columns: 1fr; }
+            .gestures-layout { grid-template-columns: 1fr; }
         }
         @media (max-width: 760px) {
             .project-hero { padding: 30px 22px; }
             .project-grid,
-            .tito-grid { grid-template-columns: 1fr; }
+            .tito-grid,
+            .mr-showcase-grid { grid-template-columns: 1fr; }
             .project-card.full { grid-column: auto; }
-            .tito-card img { height: auto; }
+            .tito-card img,
+            .mr-card img { height: auto; }
         }
     </style>
 </head>
@@ -247,12 +305,13 @@
                     </p>
                     <div class="tech-tags">
                         <span>Realidad Mixta</span>
+                        <span>Meta Quest 3</span>
                         <span>Unity</span>
+                        <span>Hand Tracking</span>
+                        <span>ESP32 + UDP</span>
                         <span>RCP</span>
-                        <span>Sensores</span>
                         <span>Maniquí físico</span>
-                        <span>Modelo STL</span>
-                        <span>Realidad Virtual</span>
+                        <span>Modelo 3D (OBJ/STL)</span>
                     </div>
                 </div>
                 <div class="project-logo-box">
@@ -306,20 +365,104 @@
             </div>
         </section>
 
-        <section class="project-grid">
+        <section class="project-section" style="padding-bottom: 10px; background: transparent; border: none; padding-left: 0; padding-right: 0;">
+            <p class="section-label-small">ARQUITECTURA DE LA EXPERIENCIA</p>
+            <h3>Los 3 módulos de ANNE</h3>
+            <p>Para estructurar el proceso formativo dentro de Meta Quest 3, dividimos la aplicación de Unity en tres escenas o módulos interconectados mediante un cubo interactivo de navegación en el menú principal y gestos naturales de mano.</p>
+        </section>
+
+        <section class="project-grid-3" style="margin-top: 12px;">
             <article class="project-card">
                 <div class="mode-number">01</div>
-                <h3>Modo de aprendizaje</h3>
-                <p>En esta sección el usuario tendrá apoyo durante la práctica. La finalidad será aprender y familiarizarse con el procedimiento mientras recibe indicaciones y retroalimentación durante la experiencia.</p>
+                <h3>Módulo de explicación</h3>
+                <p>Es la etapa introductoria y teórica dentro del entorno inmersivo. Aquí el usuario visualiza un video explicativo guiado de la <strong>Cruz Roja Americana</strong> proyectado directamente en la escena, permitiendo repasar la secuencia correcta de valoración, apertura de vía aérea y técnica de compresiones antes de tocar el maniquí.</p>
             </article>
 
             <article class="project-card">
                 <div class="mode-number">02</div>
-                <h3>Simulación real</h3>
-                <p>Después del aprendizaje se contará con un modo de simulación en el que el usuario deberá aplicar lo aprendido con una menor cantidad de apoyo.</p>
-                <br>
-                <p>Para esta parte ya comenzamos a trabajar en un ambiente virtual de hospital, con la intención de generar una situación más inmersiva y añadir la presión de encontrarse frente a una posible emergencia.</p>
+                <h3>Modo de aprendizaje</h3>
+                <p>En esta sección se activa el modo <em>Passthrough</em> de Realidad Mixta para interactuar directamente con <strong>Tito</strong>. El usuario alinea el gemelo digital sobre el maniquí real y recibe asistencia visual en tiempo real: validación de la posición de sus manos en el esternón, métricas de profundidad (en centímetros), ritmo de compresiones por minuto (PPM) y apoyo auditivo mediante metrónomo.</p>
             </article>
+
+            <article class="project-card">
+                <div class="mode-number">03</div>
+                <h3>Simulación real</h3>
+                <p>Después del aprendizaje se cuenta con un modo de simulación inmersivo en un entorno virtual de hospital en 360°, donde el usuario aplica lo aprendido con menor cantidad de ayudas visuales, enfrentando un escenario clínico que recrea la presión de una emergencia real mientras continúa ejecutando maniobras sobre Tito.</p>
+            </article>
+        </section>
+
+        <section class="project-section">
+            <p class="section-label-small">IMPLEMENTACIÓN TÉCNICA EN REALIDAD MIXTA</p>
+            <h3>Integración Hardware, Gemelo Digital y Telemetría</h3>
+            <p>Para lograr una experiencia precisa y sin retrasos entre el maniquí físico y los visores <strong>Meta Quest 3</strong>, desarrollamos una arquitectura híbrida que combina electrónica embebida, comunicación de red local de baja latencia y seguimiento óptico de manos (<em>Real Hands</em>) en Unity:</p>
+            <br>
+            <p><strong>1. Sensado interno y comunicación UDP sin latencia:</strong> Instalamos un sensor ultrasónico (HC-SR04) acoplado al muelle interno del pecho de Tito conectado a un microcontrolador <strong>ESP32</strong>. Tras detectar latencia con protocolos en la nube (MQTT), migramos la transmisión a sockets <strong>UDP directos</strong> en red local, logrando lecturas en tiempo real (~50 muestras por segundo). En Unity implementamos calibración automática del punto de reposo, evaluación de profundidad óptima (5 a 6 cm) y cálculo por ciclo del ritmo objetivo (100–120 PPM, con meta en 110 PPM).</p>
+            <br>
+            <p><strong>2. Calibración espacial con gemelo digital (1.34 m):</strong> Escalamos el modelo 3D escaneado de Tito a su medida física real (1.34 metros) y lo configuramos como objeto agarrable (<em>Grabbable</em>). Al iniciar el modo aprendizaje, el usuario encaja el modelo semitransparente encima del maniquí físico y luego oculta su malla para ver únicamente a Tito real con los hologramas anclados sobre su tórax.</p>
+
+            <div class="mr-showcase-grid">
+                <article class="mr-card">
+                    <img src="../img/anne-modulo-explicacion.png" alt="Módulo de explicación con video guía de la Cruz Roja Americana">
+                    <div class="mr-card-content">
+                        <h4>Módulo 01 · Video guía en escena</h4>
+                        <p>Reproductor integrado dentro del entorno virtual con material instructivo de la Cruz Roja Americana para preparar al usuario antes de la práctica física.</p>
+                    </div>
+                </article>
+
+                <article class="mr-card">
+                    <img src="../img/anne-tito-passthroug-alineacion.png" alt="Alineación del modelo 3D de Tito sobre el maniquí físico en Passthrough">
+                    <div class="mr-card-content">
+                        <h4>Calibración del gemelo digital</h4>
+                        <p>Superposición del modelo 3D de 1.34 m sobre el maniquí físico mediante Passthrough para registrar la ubicación exacta del tórax en el espacio real.</p>
+                    </div>
+                </article>
+
+                <article class="mr-card">
+                    <img src="../img/anne-zona-pecho-rojo.png" alt="Detección de manos reales sobre el esternón de Tito">
+                    <div class="mr-card-content">
+                        <h4>Detección de zona de compresión</h4>
+                        <p>Mediante <em>Hand Tracking</em> y colisionadores en las manos reales, el indicador holográfico sobre el esternón valida si las palmas están ubicadas en el punto correcto.</p>
+                    </div>
+                </article>
+
+                <article class="mr-card">
+                    <img src="../img/anne-hud-profundidad-ppm.png" alt="Interfaz HUD mostrando profundidad en centímetros y ritmo en PPM">
+                    <div class="mr-card-content">
+                        <h4>Telemetría y retroalimentación HUD</h4>
+                        <p>Panel flotante alimentado por ESP32 vía UDP que muestra en vivo la profundidad alcanzada en centímetros, los PPM y alertas inmediatas de fuerza y velocidad.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <p class="section-label-small">INTERACCIÓN NATURAL SIN CONTROLES</p>
+            <h3>Control por Gestos de Mano (Hand Tracking)</h3>
+            <p>Para que el usuario pueda practicar RCP con las manos libres sin depender de controladores físicos, programamos cuatro gestos específicos reconocidos directamente por las cámaras de Meta Quest 3:</p>
+
+            <div class="gestures-layout">
+                <div class="gestures-img-box">
+                    <img src="../img/anne-gestos-mano.png" alt="Infografía de los 4 gestos de mano en el proyecto ANNE">
+                </div>
+                <div>
+                    <div class="gesture-item">
+                        <strong>1. Pellizco Índice + Pulgar (Mano Izquierda)</strong>
+                        <span>Permite regresar de forma inmediata a la escena de Inicio desde cualquiera de los tres módulos.</span>
+                    </div>
+                    <div class="gesture-item">
+                        <strong>2. Pellizco Índice + Pulgar (Mano Derecha)</strong>
+                        <span>Oculta o vuelve a mostrar la malla virtual de Tito en el modo de aprendizaje una vez alineado sobre el maniquí real.</span>
+                    </div>
+                    <div class="gesture-item">
+                        <strong>3. Pulgar Arriba (Mano Izquierda)</strong>
+                        <span>Activa o pausa (<em>toggle</em>) el metrónomo auditivo a 110 PPM para guiar la cadencia de las compresiones.</span>
+                    </div>
+                    <div class="gesture-item">
+                        <strong>4. Manos en Esternón</strong>
+                        <span>Detecta el contacto de ambas manos sobre el centro del pecho de Tito y cambia el indicador holográfico de rojo a verde.</span>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section class="project-section">
@@ -371,26 +514,23 @@
             <article class="project-card">
                 <h3>Avances actuales</h3>
                 <ul class="progress-list">
-                    <li><span class="check">✓</span><span>Definición del concepto de ANNE.</span></li>
-                    <li><span class="check">✓</span><span>Diseño del logo del proyecto.</span></li>
-                    <li><span class="check">✓</span><span>Curso y práctica de RCP.</span></li>
-                    <li><span class="check">✓</span><span>Investigación y consulta de material médico.</span></li>
-                    <li><span class="check">✓</span><span>Obtención del maniquí físico Tito.</span></li>
-                    <li><span class="check">✓</span><span>Modelo digital de Tito en formato STL.</span></li>
-                    <li><span class="check">✓</span><span>Creación inicial del entorno virtual de hospital.</span></li>
+                    <li><span class="check">✓</span><span>Definición del concepto de ANNE y diseño de identidad visual.</span></li>
+                    <li><span class="check">✓</span><span>Curso práctico de RCP y consulta de bibliografía médica.</span></li>
+                    <li><span class="check">✓</span><span>Obtención de Tito físico y digitalización 3D escalada a 1.34 m.</span></li>
+                    <li><span class="check">✓</span><span>Integración de sensor ultrasónico y ESP32 con transmisión UDP en tiempo real.</span></li>
+                    <li><span class="check">✓</span><span>Calibración automática de profundidad (cm) y ritmo por ciclo (100–120 PPM).</span></li>
+                    <li><span class="check">✓</span><span>Desarrollo de los 3 módulos: Explicación (video), Aprendizaje (MR) y Simulación (Hospital 360°).</span></li>
+                    <li><span class="check">✓</span><span>Implementación de 4 gestos naturales mediante Hand Tracking en Meta Quest 3.</span></li>
                 </ul>
             </article>
 
             <article class="project-card">
                 <h3>Próximos pasos</h3>
                 <ul class="progress-list">
-                    <li><span class="pending">→</span><span>Integrar sensores dentro de Tito.</span></li>
-                    <li><span class="pending">→</span><span>Medir las compresiones realizadas por el usuario.</span></li>
-                    <li><span class="pending">→</span><span>Importar y preparar el modelo STL en Unity.</span></li>
-                    <li><span class="pending">→</span><span>Relacionar el maniquí físico con su versión digital.</span></li>
-                    <li><span class="pending">→</span><span>Desarrollar el modo de aprendizaje guiado.</span></li>
-                    <li><span class="pending">→</span><span>Completar el modo de simulación en el hospital.</span></li>
-                    <li><span class="pending">→</span><span>Integrar todos los elementos en una experiencia de realidad mixta.</span></li>
+                    <li><span class="pending">→</span><span>Unificar el reporte final de desempeño al concluir un ciclo completo de RCP.</span></li>
+                    <li><span class="pending">→</span><span>Agregar anclajes espaciales persistentes (Spatial Anchors) para fijar a Tito automáticamente.</span></li>
+                    <li><span class="pending">→</span><span>Incorporar efectos de audio ambiental de emergencia en el módulo de hospital.</span></li>
+                    <li><span class="pending">→</span><span>Realizar pruebas de usabilidad y validación con usuarios en Meta Quest 3.</span></li>
                 </ul>
             </article>
         </section>
@@ -398,9 +538,9 @@
         <section class="project-section">
             <p class="section-label-small">ESTADO DEL PROYECTO</p>
             <h3>De la preparación a la realidad mixta</h3>
-            <p>Actualmente ANNE se encuentra en una etapa de desarrollo en la que ya contamos con las bases tanto del componente físico como del digital. La capacitación en RCP nos permitió conocer mejor la actividad que queremos representar, mientras que Tito, su modelo STL y el escenario de hospital forman la base tecnológica sobre la que continuaremos trabajando.</p>
+            <p>Actualmente ANNE integra de forma funcional el componente físico y el entorno virtual de realidad mixta. A partir de la capacitación inicial en RCP y la digitalización de Tito, logramos conectar la lectura biomecánica en tiempo real mediante ESP32 y UDP con los tres módulos interactivos en Unity, permitiendo aprender la teoría, calibrar la técnica sobre el maniquí real con gestos naturales y ponerla a prueba en un escenario hospitalario inmersivo.</p>
             <br>
-            <p>Las siguientes etapas estarán enfocadas en conectar estos elementos para que el usuario pueda interactuar con un maniquí real mientras visualiza y recibe información dentro de un entorno virtual.</p>
+            <p>Las siguientes etapas estarán enfocadas en refinar la experiencia de evaluación final y optimizar la calibración espacial automática para sesiones de entrenamiento continuas.</p>
         </section>
     </main>
 
